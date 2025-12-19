@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MMI – Vérification officielle</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#f4f6f8;
+  text-align:center;
+  padding:20px;
+}
+#box{
+  background:white;
+  max-width:420px;
+  margin:auto;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+#logo{
+  width:120px;
+  margin-bottom:10px;
+}
+h2{margin:5px 0}
+.subtitle{
+  color:#555;
+  font-size:14px;
+}
+.valid{
+  color:green;
+  font-weight:bold;
+}
+.invalid{
+  color:red;
+  font-weight:bold;
+}
+footer{
+  margin-top:15px;
+  font-size:12px;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <img id="logo"
+    src="https://drive.google.com/uc?export=view&id=11uVSaheBhHGLaiKgBiVeHuFcgd4ZL1Co"
+    alt="MMI Logo">
+
+  <h2>M.M.I</h2>
+  <div class="subtitle">Mpanabe Manova Ifotony</div>
+  <div class="subtitle">Page officielle de vérification</div>
+
+  <hr>
+
+  <div id="info">Chargement...</div>
+
+  <footer>
+    © M.M.I – Mpanabe Manova Ifotony<br>
+    Vérification officielle des cartes membres
+  </footer>
+</div>
+
+<script>
+const API =
+"https://script.google.com/macros/s/AKfycbwdhLqSKtFU0LuberpPoNOleUasny1VFQqNaEv_L4ztXUZKBeGnU0KE7GTGHyojOfAS/exec";
+
+const id = new URLSearchParams(window.location.search).get("id");
+const info = document.getElementById("info");
+
+if(!id){
+  info.innerHTML = "<span class='invalid'>❌ QR Code invalide</span>";
+}else{
+  fetch(API + "?id=" + id)
+    .then(r => r.text())
+    .then(res => {
+      if(res === "NON TROUVÉ"){
+        info.innerHTML =
+          "<span class='invalid'>❌ Carte invalide</span>";
+      }else{
+        const m = JSON.parse(res);
+        info.innerHTML = `
+          <div class="valid">✔ Carte valide</div><br>
+          <b>Nom :</b> ${m.nom}<br>
+          <b>Statut :</b> ${m.statut}<br>
+          <b>DREN :</b> ${m.dren}<br>
+          <b>Téléphone :</b> ${m.telephone}<br>
+          <b>ID :</b> ${m.id}
+        `;
+      }
+    });
+}
+</script>
+
+</body>
+</html>
